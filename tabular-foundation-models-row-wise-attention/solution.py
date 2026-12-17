@@ -29,8 +29,6 @@ def scaled_dot_product_attention(
     # two axes, np.swapaxes(key, -1, -2), so this works whether there's
     # a leading batch dimension or not). softmax the scores over the
     # last axis (over keys). Return weights @ value.
-    if query.shape[-1] != key.shape[-1] or key.shape[-2] != value.shape[-2]:
-        raise ValueError()
     d_k = query.shape[-1]
     scores = query @ np.swapaxes(key, -1, -2) / np.sqrt(d_k)
     weights = softmax(scores, axis=-1)
