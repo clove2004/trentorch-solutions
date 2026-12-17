@@ -15,7 +15,7 @@ def random_walk(adj, start_node, walk_length):
     walk = [start_node]
     current = start_node
     for _ in range (walk_length - 1):
-        neighbors = np.where(adj[:, current] != 0)[0]
+        neighbors = np.where(adj[current,:] != 0)[0]
         if len(neighbors) == 0:
             walk.append(current)
             continue 
