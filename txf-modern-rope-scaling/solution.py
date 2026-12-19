@@ -19,8 +19,7 @@ def compute_rope_angles_scaled(seq_len: int, dim: int, scale_factor: float) -> n
     context) maps to angle-space position `trained_max_len - 1` (the
     last position the model actually saw during training).
     """
-    positions = np.arange(seq_len, dtype=np.float64)
+    positions = np.arange(seq_len, dtype=np.float64)[:, None]
     scaled_positions = positions / scale_factor
     freq = 10000.0 ** (-np.arange(0, dim, 2) / dim)
-    angles = scaled_positions[:, None] * freq[None, :]
-    return angles
+    return scaled_positions * freq
